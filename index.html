@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Безпека на зимових канікулах, 6 клас</title>
+<meta name="claude:search" content="Інтерактивний урок українською для 6 класу про безпеку на зимових канікулах. Учні грають у «Так чи Ні», проходять тести, філворд, «Правда чи дія», складають алгоритм дій та обирають рятувальну службу. Зимове оформлення, бали.">
+<style>
+:root{--bg:#eaf2f8;--card:#fff;--ink:#14324a;--acc:#b3261e;--blue:#1d5f91;--ok:#1b7a47;--line:#bcd3e4;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f2233;--card:#183248;--ink:#eaf4fb;--acc:#ff8a80;--blue:#8fcaf5;--ok:#6fd69c;--line:#35566f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f2233;--card:#183248;--ink:#eaf4fb;--acc:#ff8a80;--blue:#8fcaf5;--ok:#6fd69c;--line:#35566f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 system-ui,sans-serif}
+main{max-width:780px;margin:auto;padding:16px}
+h1{font:700 2rem/1.2 Georgia,serif;margin:12px 0}
+h2{font-family:Georgia,serif;color:var(--blue);margin-top:0}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:8px;padding:7px 14px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--blue);border-width:3px;font-weight:700}
+button.ok{border-color:var(--ok);color:var(--ok);font-weight:700}
+button.no{border-color:var(--acc);color:var(--acc)}
+.box{background:var(--card);border-radius:12px;padding:18px;border-top:6px solid var(--blue)}
+.q{border-bottom:1px solid var(--line);padding:12px 0}
+.q div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.note{color:var(--blue);margin:6px 0 0}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:440px}
+#grid button{padding:0;aspect-ratio:1;font-weight:700}
+#grid button.pick{background:var(--blue);color:var(--card)}
+#score{font-weight:700;color:var(--acc)}
+footer{text-align:center;padding:20px;font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>❄️ Безпека на зимових канікулах</h1>
+<p>Урок для 6 класу. Наша мета: повернутися зі свят здоровими та щасливими. Твої бали: <span id="score">0</span></p>
+<nav id="nav"></nav>
+<section class="box" id="view" aria-live="polite"></section>
+<footer>Створено © Людмила Дроненко</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),view=$('#view');
+let score=0;const done=new Set();
+function add(k){if(!done.has(k)){done.add(k);$('#score').textContent=++score}}
+function el(tag,html,parent){const e=document.createElement(tag);e.innerHTML=html;parent&&parent.append(e);return e}
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+
+function quiz(id,list){
+ list.forEach(([text,opts,right,why],i)=>{
+  const q=el('article',`<b>${i+1}. ${text}</b><div></div><p class="note"></p>`,view);q.className='q';
+  mix(opts.map((o,n)=>[o,n])).forEach(([o,n])=>{
+   const b=el('button',o,q.querySelector('div'));
+   let first=()=>!q.dataset.tried;
+   b.onclick=()=>{
+    if(n===right){if(first())add(id+i);b.className='ok';q.querySelector('p').textContent='Правильно! '+why}
+    else{b.className='no';q.querySelector('p').textContent='Подумай ще раз.'}
+    q.dataset.tried=1}
+  })
+ })
+}
+const yn=['Так','Ні'];
+const pages={
+'Старт':()=>{view.innerHTML=`<h2>Вправа «Сніжинка очікувань»</h2><p>Продовж речення: «На канікулах я хочу… а щоб це здійснилося, мені треба берегти себе від…»</p><h2>Маршрут уроку</h2><p>Обирай вправи кнопками вгорі. Бал дається за правильну відповідь з першої спроби.</p><p><b>Телефони порятунку:</b> 101 пожежна служба, 102 поліція, 103 швидка, 104 газова служба, 112 єдиний номер екстреної допомоги.</p>`},
+'Так чи Ні':()=>{view.innerHTML='<h2>Так чи Ні</h2>';quiz('y',[
+['Можна виходити на кригу, якщо вона виглядає міцною.',yn,1,'На кригу виходити заборонено.'],
+['Світловідбивач (флікер) допомагає водієві помітити тебе в темряві.',yn,0,'Прикріпи його на одяг чи рюкзак.'],
+['Незнайомий предмет можна обережно підсунути ногою, щоб роздивитися.',yn,1,'Не чіпай, відійди та повідом дорослих.'],
+['Піротехніка під час воєнного стану — безпечна розвага.',yn,1,'Вона небезпечна, а її використання заборонене.'],
+['Ночувати в друга можна лише з дозволу батьків обох сторін.',yn,0,'Дорослі мають знати, де ти.'],
+['Якщо ти сам удома, двері стороннім не відчиняють.',yn,0,'Зателефонуй батькам.'],
+['Обморожені щоки треба розтерти снігом.',yn,1,'Зайди в тепло, зігрівай поступово, клич дорослих.'],
+['Мити руки перед їжею треба й на канікулах.',yn,0,'Це захист від кишкових та інших інфекцій.']])},
+'Тести':()=>{view.innerHTML='<h2>Тести</h2>';quiz('t',[
+['Ти відчув запах газу вдома. Що робити?',['Запалити сірник і перевірити','Увімкнути світло','Не чіпати вимикачі, відчинити вікна, вийти й зателефонувати 104'],2,'Будь-яка іскра може спричинити вибух.'],
+['Горить увімкнений електроприлад. Твоя перша дія?',['Залити водою','Покликати дорослих, вимкнути живлення, якщо це безпечно, телефонувати 101','Сховатися в шафі'],1,'Воду на прилад під напругою лити не можна.'],
+['Де найбезпечніше переходити дорогу?',['По пішохідному переходу, переконавшись, що машини зупинилися','Між припаркованими машинами','Там, де коротше'],0,'На слизькій дорозі авто гальмує довше.'],
+['Незнайомець в Інтернеті просить фото та радить мовчати про це. Ти…',['Надішлеш одне фото','Припиниш спілкування, заблокуєш і розкажеш батькам','Нікому не скажеш'],1,'Прохання тримати таємницю — сигнал небезпеки.'],
+['Друзі пропонують спробувати вейп. Як вчинити?',['Спробувати раз','Твердо відмовитися й піти','Взяти, щоб не сміялися'],1,'Нікотин швидко викликає залежність.'],
+['У тебе кашель і температура. Що правильно?',['Піти на ковзанку','Сказати дорослим, лишитися вдома, звернутися до лікаря','Самому обрати ліки'],1,'Так ти захистиш себе та інших від COVID-19 і ГРВІ.']])},
+'Ситуації':()=>{view.innerHTML='<h2>Рятувальна рада: як вчинити?</h2>';quiz('s',[
+['Однокласника ображають у груповому чаті.',['Поставити смішний смайл','Не підтримувати, зберегти докази, повідомити дорослого'],1,'Це кібербулінг.'],
+['У соцмережі кличуть на стихійне зібрання в центрі міста.',['Не йти й розповісти батькам','Піти подивитися'],0,'Некерований натовп небезпечний.'],
+['Незнайомець онлайн пропонує гроші за «просте завдання»: щось підпалити чи сфотографувати об’єкт.',['Погодитися','Відмовитися, сказати батькам, повідомити 102'],1,'Так дітей втягують у злочини та диверсії.'],
+['Настала темна пора, а ти ще надворі.',['Зателефонувати батькам і повертатися з дорослим','Гуляти до комендантської години самому'],0,'Неповнолітнім не слід бути на вулиці в темний час без дорослих.'],
+['Посварилися з другом через гру.',['Спокійно поговорити й вислухати','Помститися, зламавши його річ'],0,'Конфлікт вирішують мирно.']])},
+'Алгоритм':()=>{view.innerHTML='<h2>Мінна безпека: склади алгоритм</h2><p>Ти помітив підозрілий предмет. Натискай кроки по порядку.</p>';
+ const steps=['Зупинися й не чіпай предмет','Обережно відійди тим самим шляхом','Попередь людей поруч','На безпечній відстані зателефонуй 101 або 102','Дочекайся рятувальників і покажи місце здалеку'];
+ let k=0;const p=el('p','',view),d=el('div','',view),out=el('ol','',view);d.className='q';const w=el('div','',d);
+ mix(steps).forEach(s=>{const b=el('button',s,w);b.onclick=()=>{if(s===steps[k]){el('li',s,out);b.remove();if(++k===steps.length){add('a');p.textContent='Алгоритм складено правильно!'}else p.textContent=''}else p.textContent='Спочатку потрібен інший крок.'}})},
+'Філворд':()=>{view.innerHTML='<h2>Філворд</h2><p>Знайди 9 слів: натисни першу, а потім останню літеру слова. Слова йдуть зліва направо або згори вниз.</p><p>Підказки: замерзла вода на річці; світиться у фарах; вибухова небезпека в землі; виникає від вогню; цькування; слизька дорога; має запах, коли витікає; захищає від вірусів; те, про що наш урок.</p><div id="grid"></div><p class="note" id="found"></p>';
+ const W=[['КРИГА',0,0,0,1],['ФЛІКЕР',0,9,1,0],['ОЖЕЛЕДЬ',2,0,0,1],['МІНА',3,8,1,0],['ПОЖЕЖА',4,1,0,1],['БУЛІНГ',6,0,0,1],['ГАЗ',7,0,0,1],['БЕЗПЕКА',8,2,0,1],['МАСКА',9,0,0,1]];
+ const abc='АВДЕИКЛМНОПРСТУХЦЧШЮЯ',G=[...Array(100)].map(()=>abc[Math.random()*abc.length|0]);
+ const path=([w,r,c,dr,dc])=>[...w].map((_,i)=>(r+dr*i)*10+c+dc*i);
+ W.forEach(x=>path(x).forEach((p,i)=>G[p]=x[0][i]));
+ let start=null,got=[];
+ const cells=G.map((ch,i)=>{const b=el('button',ch,$('#grid'));b.onclick=()=>{
+  if(start===null){start=i;b.classList.add('pick');return}
+  const x=W.find(x=>{const p=path(x);return p[0]===start&&p.at(-1)===i&&!got.includes(x[0])});
+  cells[start].classList.remove('pick');start=null;
+  if(x){got.push(x[0]);path(x).forEach(p=>cells[p].classList.add('ok'));add('f'+x[0])}
+  $('#found').textContent=`Знайдено ${got.length} з 9: ${got.join(', ')}`};return b})},
+'Правда чи дія':()=>{view.innerHTML='<h2>Правда чи дія</h2><p>Обери картку, виконай завдання. Клас оцінює відповідь.</p>';
+ const T={'Правда':['Назви три правила поведінки біля водойми взимку.','Чому не можна залишати гірлянду ввімкненою без нагляду?','Кому з дорослих ти розповіси про погрози в мережі?','Чому узбіччя та лісосмуги можуть бути небезпечними?','Які слова допоможуть відмовитися від алкоголю чи куріння?','Коли батьки мають повідомити класного керівника?'],
+ 'Дія':['Розіграй дзвінок на 101: назви адресу, що сталося та своє ім’я.','Покажи, як відповісти незнайомцю за дверима, не відчиняючи.','Покажи, як безпечно йти по ожеледиці.','Покажи першу допомогу при невеликому опіку (на словах і жестами: прохолодна вода, чиста пов’язка).','Придумай і виголоси гасло проти вандалізму.','Покажи, як мирно залагодити суперечку з другом.']};
+ const left={},w=el('div','',view),card=el('h2','',view);
+ for(const k in T){left[k]=[];const b=el('button',k,w);b.style.marginRight='8px';b.onclick=()=>{if(!left[k].length)left[k]=mix(T[k]);card.textContent=left[k].pop()}}},
+'Підсумок':()=>{view.innerHTML=`<h2>Мій кодекс безпечних канікул</h2><p>Познач, що обіцяєш виконувати.</p>${['Не виходжу на кригу','Не чіпаю невідомі предмети','Ношу флікер','Без дозволу не ночую поза домом','Не користуюся піротехнікою','Розповідаю дорослим про небезпеку'].map(t=>`<p><label><input type="checkbox"> ${t}</label></p>`).join('')}<h2>Рефлексія «Три сніжинки»</h2><p>❄️ Я дізнався…<br>❄️ Я буду…<br>❄️ Я пораджу другові…</p>`}
+};
+const saved={};
+for(const name in pages){const b=el('button',name,$('#nav'));b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const cur=view.dataset.page;if(cur){saved[cur]=document.createDocumentFragment();saved[cur].append(...view.childNodes)}
+ view.dataset.page=name;view.innerHTML='';
+ if(saved[name])view.append(saved[name]);else pages[name]()}}
+$('#nav button').click();
+</script>
+</body>
+</html>
